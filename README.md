@@ -1,5 +1,7 @@
 # GitHubMon
 
+English · [Kurmancî](README.kmr.md)
+
 A powerful platform to analyze GitHub organizations, trending repositories, top contributors, and more.  
 Easily search for repositories, users, and organizations with advanced analytics and a user-friendly interface.
 
