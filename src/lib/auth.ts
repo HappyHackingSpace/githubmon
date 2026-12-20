@@ -1,15 +1,18 @@
 import GitHubProvider from "next-auth/providers/github";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
+
+// next build evaluates this module while collecting page data, before runtime secrets exist.
+const requireSecrets =
+  process.env.NODE_ENV === "production" &&
+  process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD;
 
 const NEXTAUTH_SECRET = process.env.NEXTAUTH_SECRET;
-if (process.env.NODE_ENV === "production" && !NEXTAUTH_SECRET) {
+if (requireSecrets && !NEXTAUTH_SECRET) {
   throw new Error("NEXTAUTH_SECRET is required in production.");
 }
 const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
-if (
-  process.env.NODE_ENV === "production" &&
-  (!GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET)
-) {
+if (requireSecrets && (!GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET)) {
   throw new Error(
     "GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are required in production."
   );
