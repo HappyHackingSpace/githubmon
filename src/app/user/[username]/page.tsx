@@ -233,7 +233,7 @@ export default function UserProfilePage() {
                                     <YAxis hide />
                                     <Tooltip
                                         contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: 'none', borderRadius: '12px', color: '#fff' }}
-                                        labelFormatter={(label) => new Date(label).toLocaleDateString(undefined, { dateStyle: 'long' })}
+                                        labelFormatter={(label) => new Date(String(label)).toLocaleDateString(undefined, { dateStyle: 'long' })}
                                     />
                                     <Area type="monotone" dataKey="commits" name="Commits" stroke="#8b5cf6" strokeWidth={4} fillOpacity={1} fill="url(#colorActivity)" />
                                     <Area type="monotone" dataKey="prs" name="Pull Requests" stroke="#3b82f6" strokeWidth={2} fill="transparent" />
